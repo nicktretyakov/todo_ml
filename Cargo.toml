@@ -1,0 +1,20 @@
+[package]
+name = "gobley-example-todolist"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "gobley_example_todolist"
+crate-type = ["cdylib", "staticlib"]
+path = "src/commonMain/rust/lib.rs"
+
+[dependencies]
+uniffi = { workspace = true }
+once_cell = { workspace = true }
+thiserror = { workspace = true }
+rust-bert = "0.23.0"  # Existing
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "deflate", "json"] }  # New: Overrides to use rustls
+
+[build-dependencies]
+uniffi = { workspace = true, features = ["build"] }
